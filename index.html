@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050106" />
+  <meta name="description" content="A personalized digital rose bouquet for Ameen, made of thousands of glowing particles and letters." />
+  <title>A little gift for you — Ameen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Dancing+Script:wght@500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./roses.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0209'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23ff5fa2'%3E%E2%9C%93%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <main class="stage" id="stage">
+    <canvas id="scene" aria-label="Interactive animated 3D bouquet of glowing digital pink roses"></canvas>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Opening screen, shown after password verification -->
+    <section class="opening" id="opening" aria-label="Opening screen">
+      <div class="opening__particles" aria-hidden="true">
+        <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i>
+        <i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i>
+        <i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i>
+        <i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i>
+        <i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i>
+      </div>
+      <div class="opening__content">
+        <span class="opening__eyebrow">✦ &nbsp; a little something &nbsp; ✦</span>
+        <h1 class="opening__title">A little gift for you</h1>
+        <span class="opening__rule" aria-hidden="true"></span>
+        <p class="opening__subtitle">Something special is waiting for you…</p>
+        <button class="opening__button" id="openGiftBtn" type="button">
+          <span>Open your gift 🌹</span>
+        </button>
+      </div>
+    </section>
+
+    <header class="top-copy" id="topCopy">
+      <p class="top-copy__text">Real flowers die. These don’t.</p>
+      <span class="top-copy__rule" aria-hidden="true"></span>
+    </header>
+
+    <p class="hint" id="hint"><span>drag to turn</span><em>·</em><span>tap to shimmer</span></p>
+
+    <footer class="bottom-copy" id="bottomCopy">
+      <p>Yours, forever. <span class="heart">♥</span></p>
+    </footer>
+
+    <!-- Final personal message, signature & blue heart fireworks caption -->
+    <section class="finale" id="finale" aria-live="polite">
+      <p class="finale__arabic" dir="rtl" lang="ar">
+        <span>شكراً عمي أمين سلطاني</span>
+        <span class="finale__blue-heart" role="img" aria-label="blue heart">💙</span>
+      </p>
+      <p class="finale__signature">With love, Maria ♥</p>
+    </section>
+
+    <button class="replay" id="replayBtn" type="button" aria-label="Experience it again" title="Experience it again">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Experience it again</span>
+    </button>
+
+    <button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+      <svg class="sound-toggle__icon sound-toggle__icon--on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+        <path d="M15 9a4 4 0 0 1 0 6" />
+        <path d="M18.5 5.5a8 8 0 0 1 0 13" />
+      </svg>
+      <svg class="sound-toggle__icon sound-toggle__icon--off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+        <path d="m16 9 5 5" />
+        <path d="m21 9-5 5" />
+      </svg>
+      <span class="sound-toggle__label">Sound</span>
+    </button>
+
+    <div class="loading" id="loading" role="status" aria-live="polite">
+      <span>weaving light into petals</span>
+      <i class="loading__dots" aria-hidden="true">...</i>
+    </div>
+  </main>
+
+  <script src="./gsap.min.js"></script>
+  <script type="module" src="./roses.js"></script>
+</body>
+</html>
